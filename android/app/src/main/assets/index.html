@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NavStore Android</title>
+<link rel="stylesheet" href="mobile.css">
+<script src="pbf.js" defer></script>
+<script src="mobile.js" defer></script>
+</head>
+<body>
+<header><h1>NavStore</h1><span>珞珈山离线地图</span></header>
+<nav aria-label="功能区">
+  <button data-view="atlas" aria-current="page">离线地图</button>
+  <button data-view="private">私密记录</button>
+</nav>
+<main>
+  <p id="startup-status" class="message" role="status">正在加载本地数据…</p>
+  <section id="atlas">
+    <div class="toolbar">
+      <span id="version" class="version"></span>
+      <label>瓦片级别 <select id="zoom" disabled aria-label="瓦片级别"></select></label>
+    </div>
+    <canvas id="map" aria-label="珞珈山矢量地图，拖动可框选查询范围"></canvas>
+    <div class="map-actions">
+      <button id="select" aria-pressed="false" disabled>框选范围</button>
+      <button id="query" class="primary" disabled>查询兴趣点</button>
+    </div>
+    <p class="muted" id="credit"></p>
+    <section class="panel" aria-labelledby="matches-title">
+      <h2 id="matches-title">空间检索</h2>
+      <div id="query-status" class="message" role="status">默认查询整个离线区。</div>
+      <ul id="results" class="records"></ul>
+    </section>
+    <section class="panel" aria-labelledby="update-title">
+      <h2 id="update-title">离线包更新</h2>
+      <p id="update-status" class="message" role="status"></p>
+      <button id="apply" class="primary" disabled>应用内置差量</button>
+    </section>
+  </section>
+  <section id="private" hidden>
+    <div class="panel">
+      <h2>SQLCipher 私密库</h2>
+      <p id="vault-status" class="message" role="status"></p>
+      <form id="unlock-form" autocomplete="off">
+        <label>加密口令 <input id="password" type="password" minlength="12" maxlength="256" required></label>
+        <button class="primary" id="unlock" type="submit">创建加密库</button>
+      </form>
+      <div id="unlocked" hidden>
+        <form id="record-form" autocomplete="off">
+          <label>标题 <input id="title" type="text" maxlength="80" required></label>
+          <label>备注 <textarea id="note" rows="3" maxlength="2000"></textarea></label>
+          <div class="map-actions">
+            <button class="primary" type="submit">保存加密记录</button>
+            <button type="button" id="lock">锁定</button>
+          </div>
+        </form>
+        <ul id="records" class="records"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

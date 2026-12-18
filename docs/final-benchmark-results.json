@@ -1,0 +1,78 @@
+{
+  "created_utc": "2026-11-23T12:04:54.344792+00:00",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "sqlite": "3.39.4",
+  "database_bytes": 1355337728,
+  "seed_seconds": 12.31,
+  "poi_rows": 240000,
+  "tile_rows": 22000,
+  "tile_png_bytes": 59008,
+  "all_indexed_samples_under_1s": true,
+  "measurements": {
+    "tile_xyz": {
+      "samples": 40,
+      "first_ms": 0.387,
+      "p50_ms": 0.169,
+      "p95_ms": 0.297,
+      "max_ms": 0.387,
+      "first_result_rows": 1,
+      "plan": [
+        "SEARCH tiles USING INDEX sqlite_autoindex_tiles_1 (layer=? AND z=? AND x=? AND y=?)"
+      ]
+    },
+    "poi_exact": {
+      "samples": 40,
+      "first_ms": 0.129,
+      "p50_ms": 0.093,
+      "p95_ms": 0.118,
+      "max_ms": 0.129,
+      "first_result_rows": 1,
+      "plan": [
+        "SEARCH pois USING COVERING INDEX idx_pois_name (name=?)"
+      ]
+    },
+    "poi_keyset": {
+      "samples": 40,
+      "first_ms": 0.123,
+      "p50_ms": 0.112,
+      "p95_ms": 0.134,
+      "max_ms": 0.158,
+      "first_result_rows": 15,
+      "plan": [
+        "SEARCH pois USING INTEGER PRIMARY KEY (rowid>?)"
+      ]
+    },
+    "rtree_bbox": {
+      "samples": 40,
+      "first_ms": 0.991,
+      "p50_ms": 0.265,
+      "p95_ms": 0.314,
+      "max_ms": 0.991,
+      "first_result_rows": 91
+    },
+    "browse_first_page": {
+      "samples": 40,
+      "first_ms": 0.286,
+      "p50_ms": 0.14,
+      "p95_ms": 0.215,
+      "max_ms": 0.286,
+      "first_result_rows": 15
+    },
+    "catalog": {
+      "samples": 40,
+      "first_ms": 0.286,
+      "p50_ms": 0.181,
+      "p95_ms": 0.258,
+      "max_ms": 0.427,
+      "first_result_rows": 9
+    },
+    "bbox_full_scan_control": {
+      "samples": 10,
+      "first_ms": 15.685,
+      "p50_ms": 15.768,
+      "p95_ms": 16.336,
+      "max_ms": 16.336,
+      "first_result_rows": 91
+    }
+  }
+}

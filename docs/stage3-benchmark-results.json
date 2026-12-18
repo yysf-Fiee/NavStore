@@ -1,0 +1,95 @@
+{
+  "updates": [
+    {
+      "changes": 4,
+      "tile_count": 39,
+      "full_payload_bytes": 50949,
+      "before_bytes": 196608,
+      "after_bytes": 196608,
+      "patch_bytes": 3728,
+      "apply_ms": 16.953700105659664,
+      "elapsed_ms": 95.16869997605681,
+      "format": "png",
+      "region": "武汉 · 珞珈山周边",
+      "full_ms": 458.9200000045821,
+      "delta_wall_ms": 116.69680010527372,
+      "full_gzip_bytes": 9041,
+      "full_zstd_bytes": 7903
+    },
+    {
+      "changes": 4,
+      "tile_count": 318,
+      "full_payload_bytes": 390582,
+      "before_bytes": 1503232,
+      "after_bytes": 1482752,
+      "patch_bytes": 4430,
+      "apply_ms": 28.01140001975,
+      "elapsed_ms": 136.49940001778305,
+      "format": "png",
+      "region": "武汉 · 城区示例",
+      "full_ms": 3636.0502999741584,
+      "delta_wall_ms": 155.53540003020316,
+      "full_gzip_bytes": 17693,
+      "full_zstd_bytes": 11088
+    },
+    {
+      "changes": 4,
+      "tile_count": 39,
+      "full_payload_bytes": 4178,
+      "before_bytes": 24576,
+      "after_bytes": 24576,
+      "patch_bytes": 1602,
+      "apply_ms": 14.195599942468107,
+      "elapsed_ms": 58.184699970297515,
+      "format": "pbf",
+      "region": "武汉 · 珞珈山周边",
+      "full_ms": 406.00269997958094,
+      "delta_wall_ms": 79.62819992098957,
+      "full_gzip_bytes": 3115,
+      "full_zstd_bytes": 3148
+    },
+    {
+      "changes": 4,
+      "tile_count": 318,
+      "full_payload_bytes": 21918,
+      "before_bytes": 45056,
+      "after_bytes": 45056,
+      "patch_bytes": 1891,
+      "apply_ms": 16.602099989540875,
+      "elapsed_ms": 60.42870006058365,
+      "format": "pbf",
+      "region": "武汉 · 城区示例",
+      "full_ms": 3052.712499978952,
+      "delta_wall_ms": 81.36390009894967,
+      "full_gzip_bytes": 4876,
+      "full_zstd_bytes": 4795
+    }
+  ],
+  "road": {
+    "original_bytes": 1221896,
+    "compressed_bytes": 30028,
+    "coordinate_json_bytes": 1026063,
+    "coordinate_delta_bytes": 119306,
+    "roads": 64,
+    "nodes": 2049,
+    "edges": 2048,
+    "vertices": 34817,
+    "ordinary_gzip_bytes": 137702,
+    "encode_ms": 398.39270000811666,
+    "decode_ms": 56.10559997148812,
+    "max_degrees_error": 3.3333350302200415e-08
+  },
+  "checks": {
+    "vault_engine": "sqlcipher",
+    "cipher_version": "4.20.0 community",
+    "sync_devices": 2,
+    "sync_applied": 1,
+    "replay_rejected": true
+  },
+  "environment": {
+    "time": "2026-11-23T16:40:06+08:00",
+    "platform": "Windows-10-10.0.26100-SP0",
+    "python": "3.11.1",
+    "sqlite": "3.39.4"
+  }
+}

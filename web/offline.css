@@ -1,0 +1,69 @@
+/* 六.D · 下载表单、任务与缓存共用全局中性色和控件尺寸。 */
+.offline-grid {
+  display: grid;
+  grid-template-columns: minmax(0, var(--layout-offline-main-weight)) minmax(var(--layout-offline-sidebar), 1fr);
+  gap: var(--layout-gap);
+  align-items: start;
+}
+.offline-workbench { gap: 0; align-items: stretch; }
+.offline-queue { grid-column: 1 / -1; }
+.offline-workbench .offline-queue { border-top: var(--border-size) solid var(--border); }
+.offline-form { padding-top: var(--space-3); }
+.offline-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.offline-submit { margin-top: var(--space-3); }
+.offline-estimate-block { display: grid; gap: 4px; margin-bottom: var(--space-3); font-size: var(--text-label); }
+#offline-estimate { font-weight: var(--weight-label); }
+.coverage-key { display: inline-flex; gap: 6px; align-items: center; white-space: nowrap; }
+.coverage-key::before {
+  content: ""; display: inline-block; width: 14px; height: 9px;
+  border: 1px dashed var(--installed-coverage-line); background: var(--installed-coverage-fill);
+}
+.current-coverage-key::before { border: 1px solid var(--map-selection-line); background: var(--map-selection); }
+.offline-map-panel { display: flex; flex-direction: column; }
+.offline-map-wrap { flex: 1; position: relative; display: grid; place-items: center; min-width: 0; background: var(--map-ground); }
+#offline-map { width: 100%; height: auto; display: block; touch-action: none; cursor: crosshair; }
+.offline-map-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2);
+  font-size: var(--text-meta); padding: var(--space-2) var(--space-3); color: var(--text-secondary);
+  border-top: var(--border-size) solid var(--border); background: var(--surface-muted); }
+.offline-list-error { margin-inline: var(--space-4) !important; }
+.pack-row { display: grid;
+  grid-template-columns: minmax(var(--layout-pack-name), 1fr)
+    minmax(var(--layout-pack-progress), var(--layout-pack-progress-weight))
+    minmax(var(--layout-pack-actions), var(--layout-pack-actions-weight));
+  gap: var(--space-3); padding: var(--space-3) var(--space-4); align-items: center;
+  border-bottom: var(--border-size) solid var(--border-light); }
+.pack-row:last-child { border-bottom: 0; }
+.pack-row h3 { margin: 0 0 var(--space-1); overflow-wrap: anywhere; }
+.pack-row p { font-size: var(--text-meta); line-height: var(--line-body); overflow-wrap: anywhere; }
+.pack-row .actions { justify-content: flex-end; }
+.pack-row:hover, .pack-row:focus-within { background: var(--hover-bg); }
+.pack-progress { display: grid; gap: var(--space-1); }
+.pack-progress progress { width: 100%; height: var(--size-pack-progress); accent-color: var(--text-secondary); }
+.pack-row .pack-error { color: var(--error); }
+.offline-lower:has(#offline-preview[hidden]) #offline-cache-panel { grid-column: 1 / -1; }
+.offline-tile-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(var(--layout-tile-tools), var(--layout-tile-tools-weight));
+  gap: var(--space-3); padding: var(--space-3); align-items: start; }
+#offline-tile { background: var(--map-ground); border: var(--border-size) solid var(--border);
+  border-radius: var(--radius-control); width: 100%; height: auto; filter: var(--tile-preview-filter); }
+#offline-tile.osm-tile { filter: none; }
+#offline-cache-facts dt { color: var(--text-secondary); }
+#offline-cache-facts dd { font-size: var(--text-body); }
+@media (min-width: 1120px) {
+  .offline-lower:has(#offline-preview[hidden]) #offline-cache-facts {
+    display: grid; grid-auto-flow: column; grid-template-rows: repeat(4, auto); grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-6);
+  }
+  .offline-lower:has(#offline-preview[hidden]) #offline-cache-facts > div:nth-child(4) { border-bottom: 0; }
+}
+.offline-tile-tools { display: grid; gap: var(--space-2); align-content: start; }
+.offline-tile-tools p { font-size: var(--text-label); line-height: var(--line-body); overflow-wrap: anywhere; }
+@media (max-width: 1020px) {
+  .pack-row { grid-template-columns: 1fr 1fr; }
+  .pack-row .actions { grid-column: 1 / -1; justify-content: flex-start; }
+}
+@media (max-width: 1010px) {
+  .offline-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 470px) {
+  .pack-row, .offline-tile-layout { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,64 @@
+/* 三.2 · 阶段三面板沿用同一套中性色和分隔线。 */
+.stage3-section, .stage3-flow { display: grid; gap: var(--space-3); }
+.stage3-section { gap: 0; }
+.stage3-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.updates-workspace .stage3-grid > .panel + .panel { border-inline-start: var(--border-size) solid var(--border); }
+.updates-workspace .stage3-section > .panel { border-top: var(--border-size) solid var(--border); }
+.stage3-switch { display: flex; flex-wrap: wrap; padding-inline: var(--space-3); background: var(--surface-muted);
+  border-bottom: var(--border-size) solid var(--border); }
+.stage3-switch .button { min-height: var(--size-control); border: 0; border-bottom: var(--size-tab-line) solid transparent;
+  border-radius: 0; background: transparent; color: var(--text-secondary); }
+.stage3-switch .button:enabled:hover { background: var(--hover-bg); }
+.stage3-switch [aria-pressed="true"] { color: var(--text-primary); border-bottom-color: var(--primary); }
+.stage3-version { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.stage3-version div, .stage3-device, .stage3-progress {
+  padding-block: var(--space-2);
+  border-block-start: var(--border-size) solid var(--border-light);
+}
+.stage3-version small, .stage3-device small { display: block; }
+.stage3-version strong { display: block; font-family: var(--font-mono); font-size: var(--text-section); }
+.stage3-progress { gap: var(--space-1); }
+.stage3-progress progress { width: 100%; height: var(--size-pack-progress); accent-color: var(--text-secondary); }
+.stage3-inner-facts { padding-inline: 0; }
+.stage3-device code { overflow-wrap: anywhere; }
+.stage3-record, .stage3-peer { border-top: var(--border-size) solid var(--border-light); padding-block: var(--space-2); }
+.stage3-record { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.stage3-record > div:first-child { overflow-wrap: anywhere; min-width: 0; }
+.stage3-record small { display: block; }
+.stage3-peer code { overflow-wrap: anywhere; }
+#record-value { padding: var(--space-2); }
+#archive-error { margin-inline: var(--space-4); }
+@media (max-width: 920px) {
+  .stage3-grid { grid-template-columns: minmax(0, 1fr); }
+  .updates-workspace .stage3-grid > .panel + .panel { border-inline-start: 0; border-top: var(--border-size) solid var(--border); }
+}
+:root {
+  --installed-coverage-line: #53c6ec;
+  --installed-coverage-fill: rgba(83, 198, 236, .14);
+  --delta-add: #61d895;
+  --delta-replace: #ffcf63;
+  --delta-delete: #ff8793;
+}
+.delta-map-entry { padding: 0 var(--space-3) var(--space-3); }
+#dialog:has(.delta-map-dialog) { width: min(960px, calc(100% - 24px)); }
+.delta-map-dialog { display: grid; gap: 8px; }
+.delta-map-summary { font-weight: var(--weight-label); overflow-wrap: anywhere; }
+.delta-map-stage { display: grid; grid-template-columns: minmax(0, 3fr) minmax(180px, 1fr); gap: 14px; }
+.delta-map-figure, .delta-map-sidebar { min-width: 0; }
+.delta-map-sidebar { display: grid; align-content: start; gap: 10px; }
+#delta-map-addresses { height: auto; min-height: 132px; padding: 4px 6px; }
+#delta-change-map {
+  display: block; width: 100%; height: clamp(210px, 46vh, 450px); cursor: crosshair;
+  border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--map-ground);
+}
+.delta-map-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 8px; font-size: var(--text-label); }
+.delta-map-key { display: inline-flex; gap: 5px; align-items: center; }
+.delta-map-key::before { content: ""; width: 10px; height: 8px; border: 1px solid currentColor; }
+.delta-map-key[data-kind="add"] { color: var(--delta-add); }
+.delta-map-key[data-kind="replace"] { color: var(--delta-replace); }
+.delta-map-key[data-kind="delete"] { color: var(--delta-delete); }
+.delta-map-credit { font-size: var(--text-meta); margin-top: 4px; }
+@media (max-width: 650px) {
+  .delta-map-stage { grid-template-columns: 1fr; }
+  .delta-map-sidebar { grid-template-columns: minmax(100px, 1fr) minmax(0, 2fr); align-items: start; }
+}

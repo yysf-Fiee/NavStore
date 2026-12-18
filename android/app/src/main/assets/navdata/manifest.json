@@ -1,0 +1,52 @@
+{
+  "id": "wuhan-osm-luojiashan",
+  "name": "武汉珞珈山 · 双版本离线包",
+  "versions": [
+    "2026.11.23-r1",
+    "2026.11.23-r2"
+  ],
+  "bounds": [
+    114.35,
+    30.528,
+    114.373,
+    30.547
+  ],
+  "minzoom": 13,
+  "maxzoom": 16,
+  "vector_layers": [
+    {
+      "id": "water",
+      "fields": {
+        "name": "String",
+        "kind": "String"
+      }
+    },
+    {
+      "id": "buildings",
+      "fields": {
+        "name": "String",
+        "kind": "String"
+      }
+    },
+    {
+      "id": "roads",
+      "fields": {
+        "name": "String",
+        "kind": "String"
+      }
+    },
+    {
+      "id": "pois",
+      "fields": {
+        "name": "String",
+        "kind": "String"
+      }
+    }
+  ],
+  "attribution": "© OpenStreetMap contributors · ODbL 1.0",
+  "delta": {
+    "base_hash": "0d7b3eb91ef1edfd6f35eac7827502f9d7ba83de89dc31f7220ec39ce3ffe8a7",
+    "sha256": "7f87f98f6d5c1db00172944319f11ff244b7876663e3e50831597b958add715b",
+    "from": "2026.11.23-r1"
+  }
+}

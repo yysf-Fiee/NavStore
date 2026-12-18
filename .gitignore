@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+.stage3-deps/
+.stage3-runtime/
+dist/
+
+# Large generated data and private/local state are distributed separately.
+data/**/*.sqlite
+data/**/*.sqlite-*
+data/**/*.mbtiles
+data/**/*.pbf
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+data/**/private/
+*.sqlcipher
+*.sqlcipher-*
+
+# Local virtual environments and editor files
+.venv/
+venv/
+.vscode/
+.idea/

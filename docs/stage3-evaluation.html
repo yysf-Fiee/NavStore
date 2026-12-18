@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NavStore · 增量更新效果评估报告</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#F6F8F7;color:#1A2B26;font:15px/1.6 "Microsoft YaHei",sans-serif}
+main{max-width:1080px;margin:auto;padding:24px 16px 40px}header{background:#15342D;color:white;padding:20px 24px;border-radius:10px}
+header p{color:#D4E2DC}h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,34px)}h2{font-size:19px;margin-bottom:8px}
+section{margin-top:14px;background:white;padding:14px 16px;border:1px solid #E3E8E5;border-radius:10px}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;text-align:left;font-variant-numeric:tabular-nums}
+th,td{padding:7px;border-bottom:1px solid #E3E8E5;white-space:nowrap}th{background:#F6F8F7}
+.note{margin-top:8px;color:#5B6B64}a{color:#0E5F4C}pre{background:#F6F8F7;padding:8px;overflow:auto}
+.bar{display:grid;grid-template-columns:minmax(145px,1fr) 2fr 60px;gap:8px;align-items:center;margin-top:7px}
+.track{height:10px;border-radius:8px;background:#EAF3EF}.track b{display:block;height:100%;background:#0E5F4C;border-radius:8px;min-width:2px}
+@media print{body{background:white}main{padding:0}section{break-inside:avoid}}
+</style></head><body><main>
+<header><p>NavStore · 阶段三验收</p><h1>增量更新效果评估报告</h1><p>本页保留阶段测试源的原始测量。当前珞珈山教学发布使用 PBF 的 r1 和 r2，操作见阶段三设计说明。</p><p>2026-11-23T16:40:06+08:00 · Python 3.11.1 · SQLite 3.39.4</p></header>
+<section><h2>差量传输与更新时间</h2>
+<div class='scroll'><table><thead><tr><th scope='col'>区域</th><th scope='col'>格式</th><th scope='col'>变更/总瓦片</th><th scope='col'>差量 KiB</th><th scope='col'>全量载荷 KiB</th><th scope='col'>节省</th><th scope='col'>应用 ms</th><th scope='col'>更新总用时 ms</th><th scope='col'>全量用时 ms</th></tr></thead><tbody><tr><td>武汉 · 珞珈山周边</td><td>PNG</td><td>4/39</td><td>3.64</td><td>49.75</td><td>92.7%</td><td>17.0</td><td>116.7</td><td>458.9</td></tr><tr><td>武汉 · 城区示例</td><td>PNG</td><td>4/318</td><td>4.33</td><td>381.43</td><td>98.9%</td><td>28.0</td><td>155.5</td><td>3636.1</td></tr><tr><td>武汉 · 珞珈山周边</td><td>PBF</td><td>4/39</td><td>1.56</td><td>4.08</td><td>61.7%</td><td>14.2</td><td>79.6</td><td>406.0</td></tr><tr><td>武汉 · 城区示例</td><td>PBF</td><td>4/318</td><td>1.85</td><td>21.40</td><td>91.4%</td><td>16.6</td><td>81.4</td><td>3052.7</td></tr></tbody></table></div>
+<p class="note">条形表示差量包占完整瓦片载荷的比例。背景轨道为 100%。</p><div class='bar'><span>武汉 · 珞珈山周边 · PNG</span><div class='track'><b style='width:7.32%'></b></div><strong>7.3%</strong></div><div class='bar'><span>武汉 · 城区示例 · PNG</span><div class='track'><b style='width:1.13%'></b></div><strong>1.1%</strong></div><div class='bar'><span>武汉 · 珞珈山周边 · PBF</span><div class='track'><b style='width:38.34%'></b></div><strong>38.3%</strong></div><div class='bar'><span>武汉 · 城区示例 · PBF</span><div class='track'><b style='width:8.63%'></b></div><strong>8.6%</strong></div>
+<p class="note">对每个区域和格式运行一次 2.0 → 3.0。本机发布者生成更新，计时含复制基准、差量包接收、校验、应用和发布。全量载荷按瓦片二进制求和，含实际 PNG 或 gzip PBF 压缩。全量用时含正常逐瓦片写入。所测为本机路径，网络时延不计在内。更新后与独立全量构建的瓦片摘要一致。</p></section>
+<section><h2>磁盘文件与可逆瓦片压缩</h2>
+<div class='scroll'><table><thead><tr><th scope='col'>区域</th><th scope='col'>格式</th><th scope='col'>原文件 KiB</th><th scope='col'>更新后 KiB</th><th scope='col'>全量 gzip KiB</th><th scope='col'>全量 zstd KiB</th></tr></thead><tbody><tr><td>武汉 · 珞珈山周边</td><td>PNG</td><td>192.00</td><td>192.00</td><td>8.83</td><td>7.72</td></tr><tr><td>武汉 · 城区示例</td><td>PNG</td><td>1468.00</td><td>1448.00</td><td>17.28</td><td>10.83</td></tr><tr><td>武汉 · 珞珈山周边</td><td>PBF</td><td>24.00</td><td>24.00</td><td>3.04</td><td>3.07</td></tr><tr><td>武汉 · 城区示例</td><td>PBF</td><td>44.00</td><td>44.00</td><td>4.76</td><td>4.68</td></tr></tbody></table></div>
+<p class="note">MBTiles 已保存编码后的瓦片并按 SQLite 页分配。磁盘文件大小、瓦片载荷与压缩文件大小是三个不同的指标。</p></section>
+<section><h2>路网整数化与差分</h2>
+<div class='scroll'><table><thead><tr><th scope='col'>路段</th><th scope='col'>坐标点</th><th scope='col'>原始 JSON KiB</th><th scope='col'>普通 gzip KiB</th><th scope='col'>差分 + gzip KiB</th><th scope='col'>坐标 JSON KiB</th><th scope='col'>坐标差分 KiB</th></tr></thead><tbody><tr><td>2048</td><td>34817</td><td>1193.26</td><td>134.47</td><td>29.32</td><td>1002.01</td><td>116.51</td></tr></tbody></table></div>
+<p class="note">固定合成折线集，编码 398.4 ms，解码 56.1 ms。E7 整数化后最大单轴误差为 3.33e-08°。</p></section>
+<section><h2>加密和设备同步</h2><p>实测加密模式为 SQLCipher 4.20.0 community。两个独立库以加密同步文件传输一条记录，接收端成功合并，重放未产生额外变更。库文件中未出现测试敏感文本。</p></section>
+<section><h2>复现</h2><p>Windows-10-10.0.26100-SP0。测试创建独立临时目录。</p><pre>py -3.11 benchmark_stage3.py</pre>
+<p><a href="stage3-benchmark-results.json">实测原始记录</a></p><p class="note">瓦片样例数据 © OpenStreetMap contributors · <a href="https://www.openstreetmap.org/copyright">ODbL</a></p></section>
+</main></body></html>
