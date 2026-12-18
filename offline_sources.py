@@ -153,11 +153,17 @@ class Sources:
         if osm_path and osm_path.is_file():
             with connection(osm_path, readonly=True) as db:
                 self.osm = osm_map.overview(db)
-        self.release = (json.loads((RELEASE_DIR / "manifest.json").read_text(encoding="utf-8"))
-                        if self.osm else None)
         self.province = self.osm is not None and self.osm.get("region") == "hubei"
         self.osm_id = "hubei-osm-pbf" if self.province else "wuhan-osm-pbf"
         self.osm_label = "湖北省 OpenStreetMap · 矢量" if self.province else "武汉 OpenStreetMap · 矢量"
+        # The desktop bundle ships only the Hubei database and intentionally
+        # omits the small Luojiashan sample fixtures.  Hubei never lists that
+        # sample source, so its missing manifest must not prevent startup.
+        self.release = None
+        if self.osm and not self.province:
+            manifest = RELEASE_DIR / "manifest.json"
+            if manifest.is_file():
+                self.release = json.loads(manifest.read_text(encoding="utf-8"))
         if config is not None:
             raw = json.loads(config.read_text(encoding="utf-8-sig"))
             if not isinstance(raw, dict) or not isinstance(raw.get("sources"), list) or len(raw["sources"]) > 8:

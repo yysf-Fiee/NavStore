@@ -62,6 +62,30 @@ class StageThree(unittest.TestCase):
                         self.assertEqual(incremental.payload_at(db, tiles.slippy(z,x,y)),
                                          sources.Sources().fetch(source,z,x,y))
 
+    def test_hubei_sources_do_not_require_luojiashan_fixtures(self):
+        osm_path = self.root / "hubei-source.sqlite"
+        storage.initialize(osm_path)
+        with storage.connection(osm_path) as db:
+            db.executemany(
+                "INSERT OR REPLACE INTO app_meta(key,value) VALUES(?,?)",
+                [
+                    ("osm_bounds", json.dumps(sources.CITY)),
+                    ("osm_snapshot", "test-snapshot"),
+                    ("data_attribution", sources.ATTRIBUTION),
+                    ("scenario", "Hubei desktop test"),
+                    ("osm_region", "hubei"),
+                ],
+            )
+            db.commit()
+        missing_release = self.root / "no-bundled-releases"
+        with patch.object(sources, "RELEASE_DIR", missing_release):
+            catalog = sources.Sources(osm_path=osm_path, fixtures=False)
+        self.assertIsNone(catalog.release)
+        self.assertEqual([item["id"] for item in catalog.catalog()], ["hubei-osm-pbf"])
+        self.assertEqual(catalog.get("hubei-osm-pbf")["version"], "test-snapshot")
+        with self.assertRaises(storage.InputError):
+            catalog.get(sources.LUOJIASHAN)
+
     def test_luojiashan_bundled_release_updates_without_fetching_full_tiles(self):
         osm_path = self.root / "release-source.sqlite"
         storage.initialize(osm_path)
